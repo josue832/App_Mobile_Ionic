@@ -15,6 +15,7 @@ import {
 import { RecetasService, RecetaDetalle } from '../services/recetas.service';
 import { NotasService, NotaReceta } from '../services/notas.service';
 import { ConexionService } from '../services/conexion.service';
+import { ContextoService } from '../services/contexto.service';
 import { AvisoEstadoComponent } from '../aviso-estado/aviso-estado.component';
 
 @Component({
@@ -47,7 +48,8 @@ export class RecetaDetallePage implements OnInit {
     private router: Router,
     private recetasService: RecetasService,
     private notasService: NotasService,
-    private conexion: ConexionService
+    private conexion: ConexionService,
+    private contexto: ContextoService
   ) {
     addIcons({
       'arrow-back-outline': arrowBackOutline,
@@ -56,6 +58,13 @@ export class RecetaDetallePage implements OnInit {
       'list-outline': listOutline,
       'create-outline': createOutline,
       'trash-outline': trashOutline,
+    });
+
+    // Regla R1: si se pierde internet mientras se ve una receta, se regresa a la lista (que muestra el bloqueo)
+    effect(() => {
+      if (!this.contexto.decision().recetas.permitido) {
+        untracked(() => this.regresar());
+      }
     });
 
     // Si había un aviso y regresa la red, se vuelve a pedir la receta

@@ -1,7 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { IonContent, IonIcon, ActionSheetController, AlertController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { cameraOutline, trash, close } from 'ionicons/icons';
+import { cameraOutline, trash, close, pulseOutline } from 'ionicons/icons';
 import { EscaneoFotoService, FotoEscaneo } from '../services/escaneo-foto.service';
 
 @Component({
@@ -15,6 +16,7 @@ export class EscaneoPage implements OnInit {
   private escaneoFoto = inject(EscaneoFotoService);
   private alertController = inject(AlertController);
   private actionSheetController = inject(ActionSheetController);
+  private router = inject(Router);
 
   // Globos de calorías de ejemplo — vendrán del análisis de IA más adelante.
   // Solo se muestran sobre la foto de demostración, nunca sobre una foto real
@@ -38,7 +40,7 @@ export class EscaneoPage implements OnInit {
   }
 
   constructor() {
-    addIcons({ cameraOutline, trash, close });
+    addIcons({ cameraOutline, trash, close, pulseOutline });
   }
 
   async ngOnInit() {
@@ -66,6 +68,11 @@ export class EscaneoPage implements OnInit {
     } finally {
       this.tomandoFoto = false;
     }
+  }
+
+  // Abre la pantalla del sensor de movimiento (acelerómetro)
+  irAMovimiento() {
+    this.router.navigate(['/tabs/movimiento']);
   }
 
   // Volver a ver una foto anterior de la galería como la foto principal

@@ -1,4 +1,5 @@
 import { CapacitorConfig } from '@capacitor/cli';
+
 const config: CapacitorConfig = {
   appId: "io.ionic.demo.pg.cap.ng",
   appName: "Photo Gallery Cap Ng",
@@ -7,6 +8,11 @@ const config: CapacitorConfig = {
   server: {
     androidScheme: "http",
     cleartext: true,
+  },
+  plugins: {
+    CapacitorHttp: {
+      enabled: true,
+    },
   },
 };
 

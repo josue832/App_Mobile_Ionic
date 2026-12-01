@@ -10,6 +10,9 @@
       <ion-button fill="clear" aria-label="Mi perfil" (click)="irAPerfil()">
         <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
       </ion-button>
+      <ion-button fill="clear" aria-label="Geolocalización" (click)="irAGeolocalizacion()">
+        <ion-icon slot="icon-only" name="location-outline"></ion-icon>
+      </ion-button>
       <ion-button fill="clear" aria-label="Ver gráficas" (click)="irAGraficas()">
         <ion-icon slot="icon-only" name="bar-chart-outline"></ion-icon>
       </ion-button>
@@ -31,6 +34,27 @@
           <span class="meta">Meta {{ metaKcal }} kcal</span>
         </div>
       </div>
+    </div>
+
+    <!-- R3: sugerencia según la hora -->
+    <div class="tarjeta-contexto">
+      <ion-icon name="time-outline"></ion-icon>
+      <div class="texto-contexto">
+        <h4>{{ decision.sugerencia.titulo }}</h4>
+        <p>{{ decision.sugerencia.texto }}</p>
+      </div>
+    </div>
+
+    <!-- R2: Modo zona (dentro de la zona + internet) -->
+    <div class="tarjeta-contexto" [class.bloqueada]="!decision.modoZona.habilitado">
+      <ion-icon [name]="decision.modoZona.habilitado ? 'location-outline' : 'lock-closed-outline'"></ion-icon>
+      <div class="texto-contexto">
+        <h4>Modo zona</h4>
+        <p>{{ decision.modoZona.motivo }}</p>
+      </div>
+      @if (decision.modoZona.habilitado) {
+        <ion-button size="small" (click)="irARecetas()">Ver recetas</ion-button>
+      }
     </div>
 
     <button class="boton-agregar">

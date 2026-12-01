@@ -1,6 +1,20 @@
 <ion-content [fullscreen]="true">
   <div class="pantalla">
 
+    @if (!decision.recetas.permitido) {
+      <!-- R1: sin internet no se muestran los planes de alimentación -->
+      <div class="bloqueo-sin-internet" role="alert">
+        <ion-icon name="cloud-offline-outline"></ion-icon>
+        <h2>Recetas no disponibles</h2>
+        <p>{{ decision.recetas.motivo }}</p>
+      </div>
+    } @else {
+
+    <div class="sugerencia-hora">
+      <ion-icon name="time-outline"></ion-icon>
+      <span><b>{{ decision.sugerencia.titulo }}.</b> {{ decision.sugerencia.texto }}</span>
+    </div>
+
     <div class="fila-busqueda">
       <ion-searchbar placeholder="Buscar" showClearButton="never"></ion-searchbar>
       <button class="boton-campana">
@@ -58,6 +72,8 @@
         </div>
       }
     </div>
+
+    }
 
   </div>
 </ion-content>

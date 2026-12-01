@@ -1,0 +1,143 @@
+.titulo {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 20px 0 8px;
+}
+
+.titulo-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+
+  .titulo { margin: 12px 0 0; }
+}
+
+.aviso {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--ion-color-light);
+  p { margin: 0; }
+}
+.aviso-denegado { border-left: 4px solid var(--ion-color-danger); }
+.aviso-error { border-left: 4px solid var(--ion-color-warning); }
+
+// ----- Ejes X / Y / Z -----
+.ejes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eje {
+  display: grid;
+  grid-template-columns: 18px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+
+  .eje-nombre { font-weight: 700; }
+  strong { text-align: right; font-variant-numeric: tabular-nums; }
+}
+
+.barra {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--ion-color-light);
+  overflow: hidden;
+}
+
+.barra-relleno {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--ion-color-primary);
+  transition: width 60ms linear;
+}
+
+// ----- Resumen -----
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+
+  div {
+    background: var(--ion-color-light);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    span { display: block; font-size: 12px; opacity: 0.7; }
+    strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+  }
+}
+
+.posicion {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// ----- Nivel de burbuja -----
+.nivel {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--ion-color-light);
+  border: 3px solid var(--ion-color-medium);
+  overflow: hidden;
+}
+
+.nivel-cruz-h,
+.nivel-cruz-v {
+  position: absolute;
+  background: var(--ion-color-medium);
+  opacity: 0.5;
+}
+.nivel-cruz-h { left: 0; right: 0; top: 50%; height: 1px; }
+.nivel-cruz-v { top: 0; bottom: 0; left: 50%; width: 1px; }
+
+.burbuja {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: var(--ion-color-success);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: left 60ms linear, top 60ms linear;
+}
+
+.nota {
+  font-size: 12px;
+  opacity: 0.7;
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+// ----- Registro de eventos -----
+.registro {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: var(--ion-color-light);
+    font-size: 13px;
+  }
+
+  .hora { opacity: 0.6; margin-right: 6px; font-variant-numeric: tabular-nums; }
+}
+
+// ----- Explicación -----
+.explicacion {
+  margin-top: 8px;
+  padding-bottom: 24px;
+
+  p { font-size: 13px; line-height: 1.5; opacity: 0.85; }
+}

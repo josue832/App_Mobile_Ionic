@@ -10,9 +10,10 @@ import {
   fishOutline,
   fastFoodOutline,
   appsOutline,
+  cloudOfflineOutline,
 } from 'ionicons/icons';
 import { RecetasService, Categoria, Receta } from '../services/recetas.service';
-import { ConexionService } from '../services/conexion.service';
+import { ContextoService } from '../services/contexto.service';
 import { AvisoEstadoComponent } from '../aviso-estado/aviso-estado.component';
 
 // Categoría virtual (no existe en la BD): representa "sin filtro"
@@ -40,7 +41,7 @@ export class RecetasPage implements OnInit {
   constructor(
     private recetasService: RecetasService,
     private router: Router,
-    private conexion: ConexionService
+    private contexto: ContextoService
   ) {
     addIcons({
       notificationsOutline,
@@ -50,15 +51,26 @@ export class RecetasPage implements OnInit {
       fishOutline,
       fastFoodOutline,
       appsOutline,
+      cloudOfflineOutline,
     });
 
-    // Si había un aviso (error o datos guardados) y regresa la red, se recarga solo
+    // Regla R1: al perder internet se vacía la lista; al volver la red se recarga sola
     effect(() => {
-      const online = this.conexion.online();
-      if (online && this.avisoMensaje) {
-        untracked(() => this.recargar());
-      }
+      const permitido = this.contexto.decision().recetas.permitido;
+      untracked(() => {
+        if (!permitido) {
+          this.recetas = [];
+          this.avisoMensaje = '';
+        } else if (this.avisoMensaje || (this.recetas.length === 0 && !this.cargando)) {
+          this.recargar();
+        }
+      });
     });
+  }
+
+  // Decisión de las reglas de contexto (R1 bloqueo sin internet, R3 sugerencia por hora)
+  get decision() {
+    return this.contexto.decision();
   }
 
   ngOnInit() {
@@ -77,6 +89,7 @@ export class RecetasPage implements OnInit {
   }
 
   async cargarCategorias() {
+    if (!this.decision.recetas.permitido) return; // R1
     const res = await this.recetasService.obtenerCategorias();
     if (res.success) {
       this.categorias = [CATEGORIA_TODAS, ...res.data];
@@ -84,6 +97,7 @@ export class RecetasPage implements OnInit {
   }
 
   async cargarRecetas() {
+    if (!this.decision.recetas.permitido) return; // R1
     this.cargando = true;
     // "Todas" tiene id 0 en el front → no se manda filtro, la API regresa todo
     const filtro = this.categoriaActivaId || undefined;

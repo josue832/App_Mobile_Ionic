@@ -3,5 +3,7 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  gotifyUrl: 'http://192.168.100.13:8080',
+  gotifyToken: 'gtfya._7DxjPNLSF6pIaJ7RrhPY3Tns2EKySy9EzCabDJZgwQ'
 };

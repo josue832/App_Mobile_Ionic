@@ -32,11 +32,15 @@ export const routes: Routes = [
         loadComponent: () => import('../receta.detalle/receta.detalle.page').then((m) => m.RecetaDetallePage),
       },
       {
-        path: 'tab1',
-        loadComponent: () => import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'geolocalizacion',
+        
+        loadComponent: () => import('../geolocalizacion/geolocalizacion.page').then((m) => m.GeolocalizacionPage),
       },
       {
-        path: 'tab2',
+        path: 'movimiento',
+        loadComponent: () => import('../movimiento/movimiento.page').then((m) => m.MovimientoPage),
+      },
+      {
         loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
       },
       {

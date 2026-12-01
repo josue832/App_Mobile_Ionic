@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Geolocalización</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button expand="block" (click)="obtenerUbicacion()" [disabled]="estado() === 'cargando'">
+    <ion-icon slot="start" name="locate-outline"></ion-icon>
+    {{ estado() === 'cargando' ? 'Obteniendo ubicación...' : 'Obtener mi ubicación' }}
+  </ion-button>
+
+  @if (mensaje()) {
+    <div class="aviso" [class.aviso-error]="estado() === 'error'" [class.aviso-denegado]="estado() === 'denegado'">
+      <p>{{ mensaje() }}</p>
+      @if (estado() === 'denegado') {
+        <ion-button size="small" fill="outline" (click)="abrirAjustes()">
+          <ion-icon slot="start" name="settings-outline"></ion-icon>
+          Abrir ajustes
+        </ion-button>
+      }
+    </div>
+  }
+
+  @if (estado() === 'ok') {
+    <div class="coordenadas">
+      <div><span>Latitud</span><strong>{{ lat()?.toFixed(6) }}</strong></div>
+      <div><span>Longitud</span><strong>{{ lng()?.toFixed(6) }}</strong></div>
+      <div><span>Precisión</span><strong>±{{ precision()?.toFixed(0) }} m</strong></div>
+    </div>
+
+    <div class="distancia">
+      <ion-icon name="navigate-outline"></ion-icon>
+      Estás a <strong>{{ distanciaKm()?.toFixed(2) }} km</strong> de {{ referencia.nombre }}
+    </div>
+  }
+
+  <div id="mapa-geo"></div>
+
+</ion-content>

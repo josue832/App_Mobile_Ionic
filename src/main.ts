@@ -6,6 +6,7 @@ import { Storage } from '@ionic/storage-angular';
 
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
+import { provideHttpClient } from '@angular/common/http';
 
 // Call the element loader before the bootstrapApplication call
 defineCustomElements(window);
@@ -17,6 +18,7 @@ bootstrapApplication(AppComponent, {
     provideRouter(routes, withPreloading(PreloadAllModules)),
     // Persistencia local (Ionic Storage) — usada por NotasService para
     // guardar notas personales por receta directamente en el dispositivo
+    provideHttpClient(),
     Storage,
   ],
 }).catch((err) => console.error(err));

@@ -1,0 +1,109 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/escaneo"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sensor de movimiento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @if (estado() === 'activo') {
+    <ion-button expand="block" color="medium" (click)="detener()">
+      <ion-icon slot="start" name="stop-outline"></ion-icon>
+      Detener sensor
+    </ion-button>
+  } @else {
+    <ion-button expand="block" (click)="iniciar()">
+      <ion-icon slot="start" name="play-outline"></ion-icon>
+      Iniciar acelerómetro
+    </ion-button>
+  }
+
+  @if (mensaje()) {
+    <div class="aviso" [class.aviso-denegado]="estado() === 'denegado'" [class.aviso-error]="estado() === 'no-disponible'">
+      <p>{{ mensaje() }}</p>
+    </div>
+  }
+
+  @if (estado() === 'inactivo' && !registro().length) {
+    <div class="aviso">
+      <p>Toca <strong>Iniciar acelerómetro</strong> y mueve, inclina o sacude el teléfono para ver cómo cambian los datos.</p>
+    </div>
+  }
+
+  @if (estado() === 'activo' || registro().length) {
+
+    <!-- Valores de cada eje -->
+    <h2 class="titulo">Aceleración (m/s²)</h2>
+    <div class="ejes">
+      <div class="eje">
+        <span class="eje-nombre">X</span>
+        <div class="barra"><div class="barra-relleno" [style.width.%]="barra(x())"></div></div>
+        <strong>{{ x().toFixed(2) }}</strong>
+      </div>
+      <div class="eje">
+        <span class="eje-nombre">Y</span>
+        <div class="barra"><div class="barra-relleno" [style.width.%]="barra(y())"></div></div>
+        <strong>{{ y().toFixed(2) }}</strong>
+      </div>
+      <div class="eje">
+        <span class="eje-nombre">Z</span>
+        <div class="barra"><div class="barra-relleno" [style.width.%]="barra(z())"></div></div>
+        <strong>{{ z().toFixed(2) }}</strong>
+      </div>
+    </div>
+
+    <div class="resumen">
+      <div><span>Fuerza total</span><strong>{{ magnitud().toFixed(2) }}</strong></div>
+      <div><span>Inclinación</span><strong>{{ inclinacion().toFixed(0) }}°</strong></div>
+      <div><span>Sacudidas</span><strong>{{ sacudidas() }}</strong></div>
+    </div>
+
+    <div class="posicion">
+      <ion-icon name="phone-portrait-outline"></ion-icon>
+      Posición: <strong>{{ posicion() }}</strong>
+    </div>
+
+    <!-- Nivel de burbuja -->
+    <h2 class="titulo">Nivel de burbuja</h2>
+    <div class="nivel">
+      <div class="nivel-cruz-h"></div>
+      <div class="nivel-cruz-v"></div>
+      <div class="burbuja" [style.left.%]="burbujaX()" [style.top.%]="burbujaY()"></div>
+    </div>
+    <p class="nota">La burbuja se mueve hacia el lado más alto del teléfono. Déjalo plano sobre una mesa: debe quedar en el centro.</p>
+
+    <!-- Registro de eventos -->
+    <div class="titulo-fila">
+      <h2 class="titulo">Eventos detectados</h2>
+      <ion-button size="small" fill="clear" (click)="reiniciarContador()">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Limpiar
+      </ion-button>
+    </div>
+    <ul class="registro">
+      @for (e of registro(); track e.id) {
+        <li><span class="hora">{{ e.hora }}</span> {{ e.texto }}</li>
+      }
+    </ul>
+  }
+
+  <!-- Explicación -->
+  <div class="explicacion">
+    <h2 class="titulo">¿Qué estás viendo?</h2>
+    <p>
+      El <strong>acelerómetro</strong> mide cuánto se acelera el teléfono en tres ejes:
+      <strong>X</strong> (izquierda–derecha), <strong>Y</strong> (abajo–arriba de la pantalla) y
+      <strong>Z</strong> (hacia afuera de la pantalla). Incluye la gravedad, por eso con el teléfono
+      quieto la <em>fuerza total</em> es de ≈ 9.81 m/s² y el eje Z marca ≈ 9.81 si está plano boca arriba.
+    </p>
+    <p>
+      Con esos datos la app detecta dos eventos: un <strong>cambio de posición</strong> (cuando
+      otro eje pasa a ser el que más pesa) y una <strong>sacudida</strong> (cuando la fuerza sin gravedad
+      supera {{ umbral }} m/s², ≈ {{ (umbral / 9.81).toFixed(1) }} g); en ese momento el teléfono vibra.
+    </p>
+  </div>
+
+</ion-content>

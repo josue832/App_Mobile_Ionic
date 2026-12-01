@@ -1,4 +1,4 @@
-<ion-content [fullscreen]="true" [scrollY]="false">
+<ion-content [fullscreen]="true">
   <div class="pantalla">
 
     <div class="foto-zona">
@@ -29,6 +29,11 @@
       <button class="boton-escanear" [disabled]="tomandoFoto" (click)="escanear()">
         <ion-icon name="camera-outline"></ion-icon>
         {{ tomandoFoto ? 'Abriendo cámara...' : 'Escanear alimento' }}
+      </button>
+
+      <button class="boton-secundario" (click)="irAMovimiento()">
+        <ion-icon name="pulse-outline"></ion-icon>
+        Sensor de movimiento
       </button>
 
       @if (fotos.length) {
